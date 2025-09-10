@@ -1,0 +1,125 @@
+{% load static %}
+{% load i18n %}
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <a href="{% url 'index' %}" class="brand-link"><span class="brand-text font-weight-light">NOUVIL</span></a>
+
+  <div class="sidebar">
+    <div class="user-panel mt-3 pb-3 mb-3 d-flex align-items-center">
+      <div class="image">
+        <img src="{% static 'dist/img/avatar5.png' %}" class="img-circle elevation-2" alt="{% trans 'User Image' %}" />
+      </div>
+      <div class="info">
+        <a href="#" class="d-block">{{ request.user.username }}</a>
+      </div>
+    </div>
+
+    <nav class="mt-2">
+      <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+        <li class="nav-header">
+          {% trans 'Main Menu' %}
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'index' %}" class="nav-link {% if 'index' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-tachometer-alt"></i>
+            <p>
+              {% trans 'Dashboard' %}
+            </p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="{% url 'books' %}" class="nav-link {% if 'books' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-book"></i>
+            <p>
+              {% trans 'Books' %}
+            </p>
+          </a>
+        </li>
+        <li class="nav-header">
+          {% trans 'Management' %}
+        </li>
+        <li class="nav-item has-treeview {% if 'categories' in request.path %}menu-open{% endif %}">
+          <a href="#" class="nav-link {% if 'categories' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-sitemap"></i>
+            <p>
+              {% trans 'Categories' %}
+              <i class="right fas fa-angle-left"></i>
+            </p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a id="addcat" href="#" class="nav-link">
+                <i class="fa fa-plus nav-icon"></i>
+                <p>
+                  {% trans 'Add New Category' %}
+                </p>
+              </a>
+            </li>
+            <li class="nav-item px-3" id="catinput" style="display:none;">
+              <form id="cat" method="POST" class="mt-2">
+                {% csrf_token %}
+                <div class="form-group">{{ form_cat }}</div>
+                <div class="form-group d-flex justify-content-between">
+                  <button type="submit" class="btn btn-sm btn-success" name="add_category">{% trans 'Save' %}</button>
+                  <button id="backcat" type="button" class="btn btn-sm btn-secondary">{% trans 'Cancel' %}</button>
+                </div>
+              </form>
+            </li>
+            {% for side in categories %}
+              <li class="nav-item">
+                <div class="d-flex justify-content-between align-items-center">
+                  <a href="#" class="nav-link category-link flex-grow-1" data-cat="{{ side.id }}">
+                    <i class="far fa-circle nav-icon"></i>
+                    <p>{{ side.name }}</p>
+                  </a>
+                  <a href="{% url 'delete_category' side.id %}"
+                    class="btn btn-xs btn-danger {% if request.LANGUAGE_CODE == 'ar' %}
+                      ml-2
+                    {% else %}
+                      mr-2
+                    {% endif %}">
+                    <i class="fas fa-trash-alt"></i>
+                  </a>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        </li>
+        <li class="nav-item has-treeview {% if 'status' in request.path %}menu-open{% endif %}">
+          <a href="#" class="nav-link {% if 'status' in request.path %}active{% endif %}">
+            <i class="nav-icon fas fa-check-circle"></i>
+            <p>
+              {% trans 'Status' %}
+              <i class="right fas fa-angle-left"></i>
+            </p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a href="#" class="nav-link status-link" data-status="book-status-available">
+                <i class="far fa-circle nav-icon text-info"></i>
+                <p>
+                  {% trans 'Available' %}
+                </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link status-link" data-status="book-status-rental">
+                <i class="far fa-circle nav-icon text-warning"></i>
+                <p>
+                  {% trans 'Rented' %}
+                </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link status-link" data-status="book-status-sold">
+                <i class="far fa-circle nav-icon text-danger"></i>
+                <p>
+                  {% trans 'Sold' %}
+                </p>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</aside>

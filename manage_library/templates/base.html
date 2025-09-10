@@ -1,0 +1,171 @@
+{% load static %}
+
+{% load i18n %}
+
+<!DOCTYPE html>
+
+<html lang="{% firstof request.LANGUAGE_CODE 'ar' %}" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+
+    <title>Nouvil |{% trans 'Dashboard' %}</title>
+
+    <link rel="stylesheet" href="{% static 'plugins/fontawesome-free/css/all.min.css' %}" />
+
+    <link rel="stylesheet" href="{% static 'dist/css/adminlte_ar.min.css' %}" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      /* Base font */
+      
+      body,
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .brand-text,
+      .nav-link,
+      .btn,
+      .card-title,
+      .form-control {
+        font-family: 'Cairo', sans-serif;
+      }
+      
+      /* Sticky layout */
+      /* Sticky layout */
+      html,
+      body {
+        height: 100%;
+      }
+      .wrapper {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .content-wrapper {
+        flex: 1;
+      }
+      .main-footer {
+        /* ... الأنماط الأخرى ... */
+        background: transparent; /* يجعل الخلفية شفافة */
+        border-top: none; /* يزيل الإطار */
+      }
+      
+      /* Sidebar Position Adjustment (for RTL) */
+      .main-sidebar {
+        right: 0 !important;
+        left: auto !important;
+      }
+      .content-wrapper,
+      .main-header {
+        margin-right: 250px !important;
+        margin-left: 0 !important;
+      }
+      .main-footer {
+        background: transparent;
+        border-top: none;
+        padding: 15px 0;
+        margin-top: auto;
+        text-align: center;
+      }
+      .main-footer a {
+        color: #6c757d;
+        transition: color 0.3s;
+      }
+      .main-footer a:hover {
+        color: #0d6efd;
+      }
+      .main-footer .social-links a {
+        font-size: 1.2rem;
+        color: #6c757d;
+      }
+      .main-footer .social-links a:hover {
+        color: #0d6efd;
+      }
+    </style>
+  </head>
+
+  <body class="hold-transition sidebar-mini">
+    <div class="wrapper">
+      {% include 'parts/navebar.html' %}
+
+      {% include 'parts/sidebar.html' %}
+
+      <div class="content-wrapper">
+        <div class="container-fluid pt-3">
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+
+                <button type="button" class="close" data-dismiss="alert" aria-label="{% trans 'Close' %}"><span aria-hidden="true">&times;</span></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        </div>
+        {% block content %}
+
+        {% endblock %}
+      </div>
+      {% include 'parts/footer.html' %}
+    </div>
+
+    <script src="{% static 'plugins/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'dist/js/adminlte.js' %}"></script>
+
+    <script>
+      $(document).ready(function () {
+        // Category form
+        $('#addcat').click(function (e) {
+          e.preventDefault()
+          $('#catinput').slideToggle(200)
+        })
+        $('#backcat').click(function (e) {
+          e.preventDefault()
+          $('#catinput').slideUp(200)
+        })
+        // Filter by category
+        $('.category-link').click(function (e) {
+          e.preventDefault()
+          $('.category-link').removeClass('active')
+          $(this).addClass('active')
+          var cat_id = $(this).data('cat')
+          if (cat_id == 'all') {
+            $('.bookhide').fadeIn(300)
+          } else {
+            $('.bookhide').hide()
+            $('.book-' + cat_id).fadeIn(300)
+          }
+        })
+        // Filter by status
+        $('.status-link').click(function (e) {
+          e.preventDefault()
+          $('.status-link').removeClass('active')
+          $(this).addClass('active')
+          var status_class = $(this).data('status')
+          if (status_class == 'all') {
+            $('.bookhide').fadeIn(300)
+          } else {
+            $('.bookhide').hide()
+            $('.' + status_class).fadeIn(300)
+          }
+        })
+      })
+    </script>
+    {% block scripts %}
+
+    {% endblock %}
+  </body>
+</html>
