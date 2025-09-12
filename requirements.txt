@@ -17,7 +17,7 @@ importlib-resources==6.5.2
 kiwisolver==1.4.7
 lxml==6.0.0
 matplotlib==3.9.4
-numpy==2.0.2
+
 packaging==25.0
 pillow==11.3.0
 PyJWT==2.9.0
