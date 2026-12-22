@@ -4,6 +4,8 @@
 
 A library management web app built with Django, with an Arabic and English interface.
 
+![Book list in Arabic with demo data](docs/books.png)
+
 ## Features
 
 - Add, edit, search and delete books, with cover and author photos
