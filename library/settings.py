@@ -11,7 +11,9 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
-import os 
+import os
+
+from django.core.exceptions import ImproperlyConfigured
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -21,13 +23,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-i^&86i4a4q^i@6h9r6j6#skwxhp3&u@d#_nz-#x9mpmr9ne(h+'
+# Settings come from environment variables; the defaults are the safe ones.
+DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1')
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '')
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ImproperlyConfigured('Set DJANGO_SECRET_KEY (or DEBUG=True for local development).')
+    SECRET_KEY = 'local-development-only'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+    if h.strip()
+]
 
 
 # Application definition
@@ -161,8 +170,8 @@ STATICFILES_DIRS = [
     # This should point to the 'static' folder in your project's root directory
     os.path.join(BASE_DIR, 'library/static')
 ]
-# It's better to comment out STATIC_ROOT during development
-STATIC_ROOT = os.path.join(BASE_DIR, 'static') 
+# Output of collectstatic (not committed)
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') 
 
 # Media files (User-uploaded images and files)
 MEDIA_URL = '/media/'
